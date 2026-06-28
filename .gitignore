@@ -1,0 +1,10 @@
+# Local editor state
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log

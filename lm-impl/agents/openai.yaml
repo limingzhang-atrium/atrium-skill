@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 实现任务"
+  short_description: "按 impl-brief 逐任务实现，完成后等待 review"
+  default_prompt: "使用 $lm-impl 按 docs/ai/TASK_ID/impl-brief.md 实现；实现阶段不 commit，完成后进入 $lm-review。"

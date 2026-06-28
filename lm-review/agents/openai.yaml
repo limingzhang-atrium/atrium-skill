@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 代码 Review"
+  short_description: "审查 diff 和 AC，通过后可确认自动 commit"
+  default_prompt: "使用 $lm-review 检查当前实现；通过后会询问是否自动 commit，二次确认用 $lm-review --verify。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 需求分析"
+  short_description: "澄清需求并评估规模，小改动可跳过文档输出实施摘要供转交"
+  default_prompt: "使用 $lm-analyze 澄清需求并评估改动规模；若是低风险小改动，提示跳过文档并输出可转交的实施摘要。"

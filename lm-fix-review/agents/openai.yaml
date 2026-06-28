@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 修复 Review"
+  short_description: "修复 review 问题，确认后自动 commit 并记录 hash"
+  default_prompt: "使用 $lm-fix-review --level blocker 只修 blocker；修复后会询问是否自动 commit。"

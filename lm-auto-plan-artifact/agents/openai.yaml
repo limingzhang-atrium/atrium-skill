@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM Auto Plan Artifact"
+  short_description: "把 Auto Plan Battle 已 approve 的最终方案写入锁定任务目录"
+  default_prompt: "使用 $lm-auto-plan-artifact 将已 approve 的完整最终方案写入锁定 task_id 的 plan.md、impl-brief.md、state.md；不提问、不改业务代码、不执行 git。"
