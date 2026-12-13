@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 验收与业务报告"
+  short_description: "执行或独立复核验收，生成业务可读用例与证据报告"
+  default_prompt: "使用 $lm-acceptance 按已确认标准核验版本、用例、反证、独立复核与未验风险。"

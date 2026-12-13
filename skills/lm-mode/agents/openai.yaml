@@ -1,0 +1,4 @@
+interface:
+  display_name: "LM 结果与授权入口"
+  short_description: "约束目标、授权和验收；直接组合可用的上游技能"
+  default_prompt: "使用 $lm-mode 依据我的目标和授权选择需要的能力，不要求固定流程，并把交接写回唯一任务记录。"

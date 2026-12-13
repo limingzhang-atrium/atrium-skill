@@ -1,0 +1,26 @@
+{
+  "name": "lm-skills",
+  "version": "2.2.0",
+  "description": "LM Skills 2.2.0 薄约束层：明确结果、授权、验收、知识和交接，直接组合宿主可用的上游技能。",
+  "author": {
+    "name": "LM Workflow Maintainers"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LM Skills",
+    "shortDescription": "用中文说明目标，按授权推进到验收和归档。",
+    "longDescription": "LM Skills 提供结果、授权、验收、知识和交接约束，直接组合宿主可用的上游技能；不要求固定流程。",
+    "developerName": "LM Workflow Maintainers",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "用 lm-mode 帮我把需求整理成目标、边界和可验证的方案。",
+      "用 lm-mode 查清异常原因，先不改代码。",
+      "用 lm-mode 复核这次交付，告诉我测过什么，还有哪些上线风险。"
+    ]
+  }
+}

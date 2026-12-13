@@ -1,0 +1,22 @@
+{
+  "name": "lm-skills",
+  "interface": {
+    "displayName": "LM Skills"
+  },
+  "plugins": [
+    {
+      "name": "lm-skills",
+      "version": "2.2.0",
+      "description": "LM Skills 2.2.0 薄约束层：明确结果、授权、验收、知识和交接，直接组合宿主可用的上游技能。",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

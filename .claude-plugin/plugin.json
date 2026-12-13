@@ -1,0 +1,9 @@
+{
+  "name": "lm-skills",
+  "version": "2.2.0",
+  "description": "LM Skills 2.2.0 薄约束层：明确结果、授权、验收、知识和交接，直接组合宿主可用的上游技能。",
+  "author": {
+    "name": "LM Workflow Maintainers"
+  },
+  "skills": "./skills"
+}
