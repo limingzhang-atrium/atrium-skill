@@ -1,6 +1,50 @@
-# LM Skills 2.3.1
+# LM Skills 2.3.2
 
 用中文说明想要的结果，从 [lm-mode](skills/lm-mode/SKILL.md) 开始。LM 只补本地独有的目标、授权、验收、知识和产物约束；Agent 根据任务直接组合已安装的 Agent Skills 原生技能与可用角色，不必走固定步骤。项目规则优先。
+
+## 安装
+
+**先安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，再安装 LM Skills。** 前者提供排错、开发和测试等专业技能，后者负责根据目标选择和组合这些技能。已启用的插件和已添加的市场可以跳过相应步骤。pstack 可选。
+
+让 Agent 协助时，可以直接说：
+
+> 请先检查当前环境是否已启用 addyosmani/agent-skills。缺少时先指导我安装并确认可用，再指导我安装 limingzhang-atrium/lm-skills。
+
+下面只需选择当前使用的平台。若第一步失败，请先解决 Agent Skills 的安装问题。访问受限的仓库需要先用有权限的 GitHub 账号登录。
+
+### Claude Code
+
+在 Claude Code 中依次输入，按提示确认安装。
+
+```text
+/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills
+```
+
+确认 Agent Skills 已启用后，再输入：
+
+```text
+/plugin marketplace add limingzhang-atrium/lm-skills
+/plugin install lm-skills@lm-skills
+```
+
+### Codex CLI
+
+在终端执行：
+
+```sh
+codex plugin marketplace add addyosmani/agent-skills
+codex plugin add agent-skills@agent-skills
+```
+
+确认 Agent Skills 已启用后，再执行：
+
+```sh
+codex plugin marketplace add limingzhang-atrium/lm-skills
+codex plugin add lm-skills@lm-skills
+```
+
+新开会话，检查技能目录中能否找到两个插件各自的技能，例如 `agent-skills:using-agent-skills` 和 `lm-skills:lm-mode`。
 
 ## 直接这样告诉 Agent
 
@@ -49,7 +93,7 @@ python3 skills/lm-acceptance/scripts/create_xmind.py <markdown> [-o <output.xmin
 离线检查：Python 3.10+ 与 PyYAML。
 
 ```sh
-python3 -B scripts/check.py --expect-version 2.3.1
+python3 -B scripts/check.py --expect-version 2.3.2
 ```
 
 该命令检查清单、技能前言、包内相对链接和正反题覆盖；不会执行模型，也不能证明宿主发现或业务结果。

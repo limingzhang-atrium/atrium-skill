@@ -2,6 +2,10 @@
 
 本文件约束插件源码维护。LM Skills 是薄约束层，通用工程方法直接由已安装的 Agent Skills 提供；不要复制上游技能、角色或通用清单。修改用户任务时从 [lm-mode](skills/lm-mode/SKILL.md) 进入，并遵守项目规则与当前授权。通用入口不依赖个人路径、pstack 或特定团队宿主，不增加旧版别名和自动同步。
 
+## 向用户说明安装
+
+介绍或协助安装时，先提示用户安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，确认当前环境可用后再引导安装 LM Skills。已有可用插件时跳过对应步骤。按用户的平台给出 [README 安装步骤](README.md#安装)，不要把 pstack 列为前置条件。未经授权不代装。
+
 ## 唯一职责
 
 通用技能只维护 LM 独有内容：`lm-mode` 的结果/授权约束与能力表、`lm-project` 的项目资料职责、`lm-knowledge` 的业务知识安全边界、`lm-acceptance` 的可读验收证据、`lm-archive` 的轻量交接，以及必要的共享产物和公司模式参考。新增规则先确认这些入口是否已能承接；不因一次失误增加新技能。

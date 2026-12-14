@@ -1,7 +1,7 @@
 {
   "name": "lm-skills",
-  "version": "2.3.1",
-  "description": "LM Skills 2.3.1 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。",
+  "version": "2.3.2",
+  "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。LM Skills 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。",
   "author": {
     "name": "LM Workflow Maintainers"
   },
