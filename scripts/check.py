@@ -13,14 +13,16 @@ except ImportError:
     sys.exit("缺少 PyYAML。请改用已有 PyYAML 的 Python 3.10+ 运行此检查。")
 
 PLUGIN_NAME = "lm-skills"
+PRIVATE_RECORDS = Path("skills/delegate-organizer/references/private")
 REQUIRED_ENTRIES = {
+    "delegate-organizer",
     "lm-mode",
     "lm-project",
     "lm-knowledge",
     "lm-acceptance",
     "lm-archive",
 }
-SKILL_NAME = re.compile(r"lm-[a-z0-9]+(?:-[a-z0-9]+)*")
+SKILL_NAME = re.compile(r"delegate-organizer|lm-[a-z0-9]+(?:-[a-z0-9]+)*")
 # shortcut: 只检查包内常规 Markdown 链接目标，遇到复杂 Markdown 扩展时再采用完整解析器。
 MARKDOWN_LINK = re.compile(
     r"\]\(\s*(?:<([^>\n]+)>|([^\s)]+))"
@@ -105,7 +107,7 @@ def check_skills(root, errors):
                 errors.append(f"skills/{name}/SKILL.md: 缺少独立技能入口")
             continue
         if not SKILL_NAME.fullmatch(name):
-            errors.append(f"skills/{name}/SKILL.md: 分发包仅收录独立 lm-* 技能")
+            errors.append(f"skills/{name}/SKILL.md: 分发包仅收录 lm-* 和 delegate-organizer 技能")
             continue
         found.add(name)
         try:
@@ -138,7 +140,7 @@ def check_skills(root, errors):
         if len(path.relative_to(skills_root).parts) != 2:
             errors.append(f"{path.relative_to(root)}: 技能入口应位于 skills/<技能名>/SKILL.md")
     if not found:
-        errors.append("skills/: 没有发现任何独立 lm-* 技能")
+        errors.append("skills/: 没有发现任何独立技能")
     for name in sorted(REQUIRED_ENTRIES - found):
         errors.append(f"skills/{name}/SKILL.md: 缺少必要入口")
     return found
@@ -151,7 +153,9 @@ def check_links(root, errors):
         if parent.is_symlink():
             errors.append(f"{directory}/: 文档目录应位于包内")
             continue
-        docs.extend(parent.rglob("*.md"))
+        # 旧评测保留当时的引用，不作为插件文档解析。
+        docs.extend(doc for doc in parent.rglob("*.md")
+                    if not doc.is_relative_to(root / PRIVATE_RECORDS))
     for doc in sorted(docs):
         try:
             if not doc.resolve().is_relative_to(root):
@@ -232,9 +236,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--expect-version", help="可选，校验本次冻结的目标版本")
+    parser.add_argument("--distribution", action="store_true", help="检查分发副本不含主理私有记录")
     args = parser.parse_args()
     root = args.root.resolve()
     errors = []
+    private = root / PRIVATE_RECORDS
+    if args.distribution and (private.exists() or private.is_symlink()):
+        errors.append(f"{PRIVATE_RECORDS}: 分发副本不可含主理私有记录")
     version = check_manifests(root, args.expect_version, errors)
     skills = check_skills(root, errors)
     documents = check_links(root, errors)

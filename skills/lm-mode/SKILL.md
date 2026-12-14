@@ -1,32 +1,46 @@
 ---
 name: lm-mode
-description: 用户提出产品需求、开发或修复、异常排查、业务咨询、测试验收、交付判断或接手项目时使用。按结果和授权组合原生技能，不规定顺序。
+description: 按用户目标组合专业技能，处理产品需求、实施、排错、业务咨询、审查、验收、知识查用、过程产物与归档交接。先核授权与完成条件，不要求固定流程。
 ---
 
 # 按结果选择能力
 
-先明确用户要的结果、授权范围和可观察的完成条件。非平凡任务开始前，按本轮技能目录选用匹配的 Agent Skills，遵循项目规则和技能指引。小改和纯咨询可跳过。排查具体异常或独立复核时，先按下表使用对应技能再检查材料，不能因样例短而当成纯咨询。无需预加载 `using-agent-skills`，没有固定顺序。
+先明确用户要的结果、授权边界、项目要求和可观察的完成条件。业务问题有明确知识映射时，先按 [lm-knowledge](../lm-knowledge/SKILL.md) 只读核对来源、时效和适用范围。没有映射不猜库。非平凡任务先说明会影响结果的假设，能核实的自行核实。遇到冲突，说明影响和更简单的可行方案，只把无法自行确认的关键决定交给用户。已有确认与授权继续有效。
 
-- Claude Code 自主选技时用 `Skill` 工具调用完整名称，核对结果。已由用户显式调用且正文已提供的技能可直接复用。
-- Codex 按当前目录的来源指引使用技能。文件型技能从列出的路径完整读取并照做。客户端可显式提交结构化技能输入，模型在正文写出名称不会代替该操作。
-- 需要其他技能时按同样方式继续选择。已有委托授权时，将适用的用户限制逐项传给执行者，明确所需技能名、独立使用要求和验收依据。缺失、禁用或被拒绝时说明限制，不绕过权限。回报实际使用的技能、方式和可核对的结果。目录可见、文件读取或自述都不能单独证明指引已落实。
+## 选择和使用
 
-下表列出插件技能名，以当前宿主实际提供的名称为准。
+按下表选择能完成本次工作的最小组合。需要判断阶段、新场景或表中没有合适入口时，使用 `agent-skills:using-agent-skills` 的发现指引和当前目录。选中后按对应技能的方法执行并核验。随着任务变化增减技能，不要求逐行执行或预加载全部技能。小改和纯咨询可简化。具体异常排查或独立复核即使样例很短，也先选用对应技能。
 
-| 用户意图 | 上游原生能力 | LM 约束 |
-|---|---|---|
-| 目标含糊，需要澄清 | `agent-skills:interview-me` | 只问会改变目标、验收、风险或授权的缺口；足够明确时直接推进。 |
-| 形成已确认规格或方案 | `agent-skills:spec-driven-development`；发散时 `agent-skills:idea-refine` | 确认稿写明必做、禁止、必保、非目标和关键方案；未确认的产品选择只停依赖它的动作。 |
-| 拆解较复杂任务 | `agent-skills:planning-and-task-breakdown` | 按产物约定将结果接入唯一任务记录；无需拆分的小任务跳过。 |
-| 已授权实施、测试 | `agent-skills:incremental-implementation`、`agent-skills:test-driven-development` | 不超出授权范围；项目验证规则优先。 |
-| 只读定位异常或核影响 | `agent-skills:debugging-and-error-recovery`；按需 `agent-skills:source-driven-development` | 只查不修；未获修复授权时不改代码、配置、数据，不重试有副作用的动作。 |
-| 审查代码或安全风险 | `agent-skills:code-review-and-quality`；Claude 子代理：`agent-skills:code-reviewer`、`agent-skills:security-auditor` | 发现问题不授予修复权。高风险结果须由未参与实现或返修者独立复核；无人复核不得判通过。 |
-| 测试策略、无障碍或性能检查 | `agent-skills:test-driven-development`；Claude 子代理：`agent-skills:test-engineer`、`agent-skills:accessibility-auditor`、`agent-skills:web-performance-auditor` | 角色意见不冒充实测；禁止项须用能触发风险的输入核对完整产物和副作用。 |
-| 项目指南或架构决定 | `agent-skills:documentation-and-adrs` | 用项目真实入口、规范和回归证据；新指南归到项目已有位置。 |
-| 发布准备 | `agent-skills:shipping-and-launch` | 提测、上线、用户验收、结项分别取证，不由一项推定另一项。 |
-| 知识查用或归档 | LM：[`lm-knowledge`](../lm-knowledge/SKILL.md)、[`lm-archive`](../lm-archive/SKILL.md) | 按授权查用；候选和过程回到唯一原任务记录，知识库写入须有明确目标、权限和回查证据。 |
+- Claude Code 自主选技用 `Skill` 工具调用目录中的完整名称，检查回执。已显式提供且适用的正文可复用。
+- Codex 按本轮目录指引使用。文件型技能从目录指定路径读取完整说明并落实。用户可经客户端提交结构化技能输入，模型写出名称或读文件不能证明发生了这种注入。
+- 缺失、禁用或明确拒绝时说明限制。不改读文件、换工具或通道绕过拒绝。范围不明时暂停受影响动作。回报实际使用方式、落实的行为和未验项，目录可见、读取或自述不足以证明生效。
+- 仅在有委托授权时使用指定协作入口。指定会议成员时只派该成员，原生子代理不能代替会议成员。禁止派生时不调用子代理。委托逐项保留读取范围、网络、文件和设置写入、运行及再委派限制，要求执行者按自己的目录独立使用 `lm-mode` 和所需专业技能，写明具体名称与交付证据。不传主理的本机路径、技能正文或加载状态。
 
-Claude 可发现 Agent Skills 的 `agents/` 角色；Codex 插件只发现技能，不支持该仓库的角色目录。角色不可用时不伪称已独立复核。pstack 仅在用户点名时使用，例如 `pstack:principle-prove-it-works`、`pstack:principle-test-behavior-not-implementation` 或 `pstack:blast-radius`；其余受宿主调用策略约束。
+## 按问题找专业技能
+
+表中为上游插件名，以当前目录为准。表格按使用条件分组，跨组可组合。技能和角色均不授予额外权限。
+
+| 当前需要 | 适用能力与选择条件 |
+|---|---|
+| 明确目标与方案 | 意图模糊用 `agent-skills:interview-me`，已有方向需比较备选用 `agent-skills:idea-refine`。新需求或重要变化缺规格时用 `agent-skills:spec-driven-development`，把用户原话整理成必做、禁止、必保、非目标和技术方案，确认并获准后自主推进。 |
+| 明确质量标准和计划 | 项目缺质量标准或疑似降低门槛用 `agent-skills:constraint-driven-development`。有规格且需要拆解时用 `agent-skills:planning-and-task-breakdown`，简单项不另建计划。 |
+| 查明依据 | 缺关键上下文用 `agent-skills:context-engineering`，依赖官方文档、接口或版本事实用 `agent-skills:source-driven-development`。高风险或陌生实现用 `agent-skills:doubt-driven-development` 质疑关键假设，不能代替独立复核。 |
+| 实施已授权变更 | 用 `agent-skills:incremental-implementation` 按可验收的小步交付。界面选 `agent-skills:frontend-ui-engineering`，接口契约选 `agent-skills:api-and-interface-design`。需要日志、指标或告警时同步用 `agent-skills:observability-and-instrumentation`。 |
+| 定位异常 | 用 `agent-skills:debugging-and-error-recovery` 定位原因与反例。只查不修，未获授权不重试有副作用的操作。 |
+| 测试与验收 | 设计和执行回归用 `agent-skills:test-driven-development`。获准的浏览器行为验证可用 `agent-skills:browser-testing-with-devtools`，遵守项目对工具和真实终端的要求。结论按 [lm-acceptance](../lm-acceptance/SKILL.md) 报告。 |
+| 审查与专项复核 | 通用审查用 `agent-skills:code-review-and-quality`。复杂性用 `agent-skills:code-simplification`，安全用 `agent-skills:security-and-hardening`，性能用 `agent-skills:performance-optimization`，无障碍用 `agent-skills:accessibility-engineering`。先取证，审查本身不授权修改。 |
+| 维护与演进 | 项目指南和回归地图用 [lm-project](../lm-project/SKILL.md)，重要决策用 `agent-skills:documentation-and-adrs`，废弃、兼容和迁移用 `agent-skills:deprecation-and-migration`。 |
+| 版本与交付 | 分支和版本操作用 `agent-skills:git-workflow-and-versioning`，流水线用 `agent-skills:ci-cd-and-automation`，发布准备用 `agent-skills:shipping-and-launch`。不默认创建 PR、提交、推送或发布。 |
+
+例如只查接口变慢，可组合排错、性能和版本核对，交回证据与未知项。若随后获准修复，再补实现、回归与必要审查。核对本次验收项和项目通用完成标准，包括适用的测试、回归、实际行为与文档。相同条件下已有有效证据时复用，禁止降低标准来通过验收。
+
+Claude 的 `agents/` 提供 `code-reviewer`、`security-auditor`、`test-engineer`、`accessibility-auditor`、`web-performance-auditor` 五个专业角色。它们与技能分开，只有宿主支持并获准时才可使用。Codex 的该插件仅声明技能。pstack 仅在用户点名时使用。
+
+## 过程产物与交接
+
+- 需要持续交接时先找到[唯一任务记录](artifacts.md)。规格、必要计划、实现进展、复核与验证结果写回对应位置，独立原件用链接。只读任务只交回复，不落盘。
+- 交付、反馈、返修或换人时按 [lm-archive](../lm-archive/SKILL.md) 就地更新版本、结论、证据、遗留和下一步。日常回写不搬目录，不默认结项。
+- 有可复用业务结论时按 [lm-knowledge](../lm-knowledge/SKILL.md) 查重、脱敏并留候选。仅在目标和写入授权明确后入库，再用原问法回查。归档不授予知识库写权。
 
 ## 授权与停止点
 

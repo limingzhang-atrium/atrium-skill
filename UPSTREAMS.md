@@ -1,12 +1,12 @@
 # 直接调用的上游能力与版本
 
-本文件登记 LM 2.2 直接依赖的上游名称、版本和宿主发现方式，不复制或改写其技能、角色或 reference 正文。运行前确认宿主确实安装并启用了相应插件；不可发现时说明缺口，不仿造上游能力。
+本文件登记 LM 2.3 直接依赖的上游名称、版本和宿主发现方式，不复制或改写其技能、角色或 reference 正文。运行前确认宿主确实安装并启用了相应插件；不可发现时说明缺口，不仿造上游能力。
 
 ## Agent Skills
 
 - 来源：本机核对的 `addyosmani/agent-skills` 0.6.19；MIT，原提交 `57d90c8b288b6d87787e6451f24af6e095ef4488`。
 - 插件技能按当前宿主目录中的完整名称选择，例如 `agent-skills:interview-me`。用户入口见 [README](README.md)，模型自主选用方式见 [lm-mode](skills/lm-mode/SKILL.md)。
-- LM 入口直接提及的技能：`using-agent-skills`（发现时按需，不预加载全文）、`interview-me`、`idea-refine`、`spec-driven-development`、`planning-and-task-breakdown`、`incremental-implementation`、`test-driven-development`、`debugging-and-error-recovery`、`source-driven-development`、`code-review-and-quality`、`documentation-and-adrs`、`shipping-and-launch`。
+- 发现入口为 `agent-skills:using-agent-skills`。其发现树包含 25 项专业技能，包括速查表未列出的 `constraint-driven-development`。完整意图索引只维护在 [lm-mode](skills/lm-mode/SKILL.md)，不在此重复列名。
 - Claude `agents/` 角色：`code-reviewer`、`security-auditor`、`test-engineer`、`accessibility-auditor`、`web-performance-auditor`。Codex 插件接入只声明 `skills/`，不声明这些角色。
 - Agent Skills 自有 references 由上游技能在需要时加载；LM 不拷贝其通用验收、测试、安全、性能或协作清单。
 

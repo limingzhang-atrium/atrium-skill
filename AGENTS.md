@@ -1,10 +1,10 @@
 # 维护 LM Skills
 
-本文件约束插件源码维护。LM Skills 是薄约束层，通用工程方法直接由已安装的 Agent Skills 提供；不要复制上游技能、角色或通用清单。修改用户任务时从 [lm-mode](skills/lm-mode/SKILL.md) 进入，并遵守项目规则与当前授权。插件不依赖个人路径、pstack 或特定团队宿主，不增加旧版别名和自动同步。
+本文件约束插件源码维护。LM Skills 是薄约束层，通用工程方法直接由已安装的 Agent Skills 提供；不要复制上游技能、角色或通用清单。修改用户任务时从 [lm-mode](skills/lm-mode/SKILL.md) 进入，并遵守项目规则与当前授权。通用入口不依赖个人路径、pstack 或特定团队宿主，不增加旧版别名和自动同步。
 
 ## 唯一职责
 
-只维护 LM 独有内容：`lm-mode` 的结果/授权约束与能力表、`lm-project` 的项目资料职责、`lm-knowledge` 的业务知识安全边界、`lm-acceptance` 的可读验收证据、`lm-archive` 的轻量交接，以及必要的共享产物和公司模式参考。新增规则先确认这些入口是否已能承接；不因一次失误增加新技能。
+通用技能只维护 LM 独有内容：`lm-mode` 的结果/授权约束与能力表、`lm-project` 的项目资料职责、`lm-knowledge` 的业务知识安全边界、`lm-acceptance` 的可读验收证据、`lm-archive` 的轻量交接，以及必要的共享产物和公司模式参考。新增规则先确认这些入口是否已能承接；不因一次失误增加新技能。
 
 Agent Skills 的技能与角色通过宿主原生插件直接调用；LM 只记录调用名、平台差异和不能被上游替代的本地约束。不要把上游 `AGENTS.md`、`using-agent-skills` 全文或 pstack 正文嵌入 LM，也不要为兼容缺失的上游技能重写方法。pstack 只在用户点名时采用。
 
@@ -12,6 +12,7 @@ Agent Skills 的技能与角色通过宿主原生插件直接调用；LM 只记�
 
 | 行为 | 维护位置 | 核查重点 |
 |---|---|---|
+| Delegate 主理协作 | [主理指南](skills/delegate-organizer/SKILL.md) | 仅限获授权的主理。独立复验[回归题](skills/delegate-organizer/references/regression.md)后再替换，不打包私人记录。 |
 | 用户目标、授权停点、完成条件和原生能力对照 | [入口](skills/lm-mode/SKILL.md) | 无固定顺序；只查不修、未授权不写、撤回停新动作；高风险无独立复核不通过。 |
 | 上游产物与任务交接 | [唯一记录约定](skills/lm-mode/artifacts.md) | 规格、计划、测试和审查都能从同一原记录接手；项目载体优先。 |
 | 新人指南与回归地图 | [项目指南](skills/lm-project/SKILL.md) | 真实入口、项目模板、相关回归证据。 |
@@ -30,6 +31,10 @@ Agent Skills 方法与版本登记在 [UPSTREAMS.md](UPSTREAMS.md)，只维护�
 4. 在插件根目录运行 `python3 -B scripts/check.py --expect-version <版本>`。另外按目标检查 UAT 脚本实际产物、相对链接、被删除入口残留和冻结文件清单。结构校验不证明宿主行为。
 5. 新会话中由未接触答案的执行者用自然语言场景观察新版来源、原生技能/角色调用、授权行为和唯一记录交接。记录实测与未验证项，不能把静态检查报告成宿主调用通过。
 6. 不安装、联网或自动更新。Git 写、分发及外部知识同步均需要各自授权。
+
+### 主理评测资料与安装边界
+
+主理的[独立回归步骤](evals/README.md#delegate-主理回归)使用公开题面。历史材料只保存在源仓库的 `skills/delegate-organizer/references/private/`，不要提交、复制进插件或发给盲测者。安装器可能复制整个市场目录，不能仅依赖 Git 忽略规则。更新前核实实际安装源不含该目录，使用干净的分发副本或先将私有目录安全移出并在安装后原样归位。对安装副本执行 `python3 -B scripts/check.py --root <副本目录> --distribution`，同时核对实际安装版本与文件内容。
 
 ## 后续迭代方向
 

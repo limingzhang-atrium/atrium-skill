@@ -1,4 +1,4 @@
-# LM Skills 2.2.0
+# LM Skills 2.3.1
 
 用中文说明想要的结果，从 [lm-mode](skills/lm-mode/SKILL.md) 开始。LM 只补本地独有的目标、授权、验收、知识和产物约束；Agent 根据任务直接组合已安装的 Agent Skills 原生技能与可用角色，不必走固定步骤。项目规则优先。
 
@@ -14,11 +14,19 @@
 | 复核交付 | “按最终版本说明通过、失败、未测和上线依据。” | 禁止项要有反证；高风险缺独立复核不得判通过。 |
 | 归档 | “只把已验收的范围和遗留写回原记录。” | 更新唯一任务记录；不把验收推定为提测、上线或结项。 |
 
+## Delegate 主理
+
+[delegate-organizer](skills/delegate-organizer/SKILL.md) 供已获授权的 Atrium Delegate 主理使用。它根据任务选择技能，向会议成员交代范围和限制，并分别核对业务结果和技能使用证据。普通对话和 Worker 无需加载它。
+
+Claude Code 的插件入口为 `/lm-skills:delegate-organizer`。Codex 可在 `/skills` 中选择 `lm-skills:delegate-organizer`。手动选择技能不会授予主理权限。
+
+主理手册和[回归题](skills/delegate-organizer/references/regression.md)由本仓库统一维护。历史答卷与题面分开保存，见[评测说明](evals/README.md#delegate-主理回归)。
+
 ## 上游能力与平台
 
-Agent Skills 需要在宿主中可用。Claude Code 用户可输入 `/agent-skills:<skill-name>`，Codex CLI 或 IDE 用户可通过 `/skills` 或 `$` 选择目录中的技能。模型也能按意图自主选用，具体方式见 [lm-mode](skills/lm-mode/SKILL.md)。五个 `agents/` 专业角色由 Claude Code 支持；Codex 的 Agent Skills 插件只装载 `skills/`。LM 不复制上游技能正文或角色文件。上游技能缺失时如实说明能力缺口，不仿写一份替代流程。
+[Agent Skills](https://github.com/addyosmani/agent-skills) 需要在宿主中可用。Claude Code 用户可输入 `/agent-skills:<skill-name>`，Codex CLI 或 IDE 用户可通过 `/skills` 或 `$` 选择目录中的技能。模型也能按意图自主选用，具体方式见 [lm-mode](skills/lm-mode/SKILL.md)。五个 `agents/` 专业角色由 Claude Code 支持；Codex 的 Agent Skills 插件只装载 `skills/`。LM 不复制上游技能正文或角色文件。上游技能缺失时如实说明能力缺口，不仿写一份替代流程。
 
-pstack 仅在用户点名时使用；其多数技能禁用模型自动调用。插件清单、上游来源和版本见 [UPSTREAMS.md](UPSTREAMS.md)。公司模式只在用户明确要求或项目规则明确适用时读取[公司模式](references/modes/company.md)；模式不增加权限。
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) 仅在用户点名时使用。其多数技能禁用模型自动调用。插件清单、上游来源和版本见 [UPSTREAMS.md](UPSTREAMS.md)。公司模式只在用户明确要求或项目规则明确适用时读取[公司模式](references/modes/company.md)；模式不增加权限。
 
 ## 业务用例与验收报告
 
@@ -32,7 +40,7 @@ python3 skills/lm-acceptance/scripts/create_xmind.py <markdown> [-o <output.xmin
 
 ## 知识与任务交接
 
-有明确项目知识映射时，先只读查用并给出来源和时效。可复用结论先留在原任务记录；知识库目标、写入授权和副作用明确后才写入，并用原问法回查。[产物约定](skills/lm-mode/artifacts.md)要求上游规格、计划、测试和审查结果汇入或链接到同一任务记录，状态首行交代版本、下一步和负责人。
+有明确项目知识映射时，先用 [lm-knowledge](skills/lm-knowledge/SKILL.md) 只读查用并给出来源和时效。交付、反馈或换人时用 [lm-archive](skills/lm-archive/SKILL.md) 更新原任务。可复用结论先留作候选，知识库目标、写入授权和副作用明确后才写入，并用原问法回查。[产物约定](skills/lm-mode/artifacts.md)要求上游规格、计划、测试和审查结果汇入或链接到同一任务记录，状态首行交代版本、下一步和负责人。
 
 ## 安装后的检查
 
@@ -41,7 +49,7 @@ python3 skills/lm-acceptance/scripts/create_xmind.py <markdown> [-o <output.xmin
 离线检查：Python 3.10+ 与 PyYAML。
 
 ```sh
-python3 -B scripts/check.py --expect-version 2.2.0
+python3 -B scripts/check.py --expect-version 2.3.1
 ```
 
 该命令检查清单、技能前言、包内相对链接和正反题覆盖；不会执行模型，也不能证明宿主发现或业务结果。
