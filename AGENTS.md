@@ -1,16 +1,16 @@
-# 维护 LM Skills
+# 维护 Atrium Skill
 
-本文件约束插件源码维护。LM Skills 是薄约束层，通用工程方法直接由已安装的 Agent Skills 提供；不要复制上游技能、角色或通用清单。修改用户任务时从 [lm-mode](skills/lm-mode/SKILL.md) 进入，并遵守项目规则与当前授权。通用入口不依赖个人路径、pstack 或特定团队宿主，不增加旧版别名和自动同步。
+本文件约束插件源码维护。Atrium Skill 是薄约束层，通用工程方法直接由已安装的 Agent Skills 提供；不要复制上游技能、角色或通用清单。修改用户任务时从 [lm-mode](skills/lm-mode/SKILL.md) 进入，并遵守项目规则与当前授权。通用入口不依赖个人路径、pstack 或特定团队宿主，不增加旧版别名和自动同步。
 
 ## 向用户说明安装
 
-介绍或协助安装时，先提示用户安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，确认当前环境可用后再引导安装 LM Skills。已有可用插件时跳过对应步骤。按用户的平台给出 [README 安装步骤](README.md#安装)，不要把 pstack 列为前置条件。未经授权不代装。
+介绍或协助安装时，先提示用户安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，确认当前环境可用后再引导安装 Atrium Skill。已有可用插件时跳过对应步骤。按用户的平台给出 [README 安装步骤](README.md#安装)，不要把 pstack 列为前置条件。未经授权不代装。
 
 ## 唯一职责
 
-通用技能只维护 LM 独有内容：`lm-mode` 的结果/授权约束与能力表、`lm-project` 的项目资料职责、`lm-knowledge` 的业务知识安全边界、`lm-acceptance` 的可读验收证据、`lm-archive` 的轻量交接，以及必要的共享产物和公司模式参考。新增规则先确认这些入口是否已能承接；不因一次失误增加新技能。
+通用技能只维护 Atrium Skill 独有内容：`lm-mode` 的结果/授权约束与能力表、`lm-project` 的项目资料职责、`lm-knowledge` 的业务知识安全边界、`lm-acceptance` 的可读验收证据、`lm-archive` 的轻量交接，以及必要的共享产物和公司模式参考。新增规则先确认这些入口是否已能承接；不因一次失误增加新技能。
 
-Agent Skills 的技能与角色通过宿主原生插件直接调用；LM 只记录调用名、平台差异和不能被上游替代的本地约束。不要把上游 `AGENTS.md`、`using-agent-skills` 全文或 pstack 正文嵌入 LM，也不要为兼容缺失的上游技能重写方法。pstack 只在用户点名时采用。
+Agent Skills 的技能与角色通过宿主原生插件直接调用；Atrium Skill 只记录调用名、平台差异和不能被上游替代的本地约束。不要把上游 `AGENTS.md`、`using-agent-skills` 全文或 pstack 正文嵌入 Atrium Skill，也不要为兼容缺失的上游技能重写方法。pstack 只在用户点名时采用。
 
 ## 改动定位
 
@@ -43,6 +43,6 @@ Agent Skills 方法与版本登记在 [UPSTREAMS.md](UPSTREAMS.md)，只维护�
 ## 后续迭代方向
 
 - 用真实需求验证 Claude 的技能与角色、Codex 的技能选择，以及不存在 Codex 角色调用时是否按规则交接。
-- 用只读、开发、撤回、高风险和公司正式场景核实 LM 约束不漏放，也不强迫无关技能。
-- 抽查上游版本时只核验技能/角色名称、适用范围和宿主发现协议是否变化；不因上游版本变动自动改 LM。只有接口变化或真实行为证据显示约束失效时才修。
+- 用只读、开发、撤回、高风险和公司正式场景核实 Atrium Skill 约束不漏放，也不强迫无关技能。
+- 抽查上游版本时只核验技能/角色名称、适用范围和宿主发现协议是否变化；不因上游版本变动自动改 Atrium Skill。只有接口变化或真实行为证据显示约束失效时才修。
 - 确有需要把 Agent Skills 角色写法适配到 Atrium Bot 时，另立需求并验证 Bot 的授权、角色存储和派发合同；本插件不提供 Bot 代码或权限。

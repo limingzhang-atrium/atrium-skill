@@ -11,7 +11,7 @@ description: 从项目约定、真实入口、源码和验证证据生成或维�
 
 资料齐全时原地补缺、去重和修断链。资料稀疏时从已核实的入口起一份短指南，先覆盖能安全起步的路径；待核实的命令、规则和入口标明缺什么。优先沿用 README、设计说明或测试索引，规模小可把回归地图放同页。项目规则入口经授权只加短链接。无写权时交可直接采用的段落和来源。
 
-项目指南维护工程入口、约定和回归地图；通用文档方法按需依照 [lm-mode](../lm-mode/SKILL.md) 选用 `agent-skills:documentation-and-adrs`，不在 LM 中复制。业务知识召回、候选及外部知识写入按 [lm-knowledge](../lm-knowledge/SKILL.md) 处理，任务决策与证据留在原任务记录，验收用例格式和报告沿用 [lm-acceptance](../lm-acceptance/SKILL.md)。不把这些内容复制进指南或新建平行目录。
+项目指南维护工程入口、约定和回归地图；通用文档方法按需依照 [lm-mode](../lm-mode/SKILL.md) 选用 `agent-skills:documentation-and-adrs`，不在 Atrium Skill 中复制。业务知识召回、候选及外部知识写入按 [lm-knowledge](../lm-knowledge/SKILL.md) 处理，任务决策与证据留在原任务记录，验收用例格式和报告沿用 [lm-acceptance](../lm-acceptance/SKILL.md)。不把这些内容复制进指南或新建平行目录。
 
 ## 写给第一次接手的人
 

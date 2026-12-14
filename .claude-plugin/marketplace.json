@@ -1,16 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "lm-skills",
-  "description": "请先安装 Agent Skills，再安装 LM Skills。",
+  "name": "atrium-skill",
+  "description": "请先安装 Agent Skills，再安装 Atrium Skill。",
   "owner": {
-    "name": "LM Workflow Maintainers"
+    "name": "Atrium Skill Maintainers"
   },
   "plugins": [
     {
-      "name": "lm-skills",
-      "version": "2.3.2",
+      "name": "atrium-skill",
+      "version": "3.0.0",
       "source": "./",
-      "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。LM Skills 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。"
+      "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。Atrium Skill 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。"
     }
   ]
 }

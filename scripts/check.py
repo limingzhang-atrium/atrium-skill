@@ -1,4 +1,4 @@
-"""Offline checks for the LM Skills package and its manual evaluation catalog."""
+"""Offline checks for the Atrium Skill package and its manual evaluation catalog."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ try:
 except ImportError:
     sys.exit("缺少 PyYAML。请改用已有 PyYAML 的 Python 3.10+ 运行此检查。")
 
-PLUGIN_NAME = "lm-skills"
+PLUGIN_NAME = "atrium-skill"
 PRIVATE_RECORDS = Path("skills/delegate-organizer/references/private")
 REQUIRED_ENTRIES = {
     "delegate-organizer",
@@ -62,7 +62,7 @@ def check_manifests(root, expected_version, errors):
             else:
                 entries = data.get("plugins")
                 if not isinstance(entries, list) or len(entries) != 1:
-                    raise ValueError("plugins 应恰有一个 LM Skills 条目")
+                    raise ValueError(f"plugins 应恰有一个 {PLUGIN_NAME} 条目")
                 data = mapping(entries[0])
                 if data.get("name") != PLUGIN_NAME:
                     raise ValueError(f"plugins[0].name 应为 {PLUGIN_NAME}")

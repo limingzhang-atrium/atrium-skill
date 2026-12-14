@@ -1,6 +1,6 @@
 # 直接调用的上游能力与版本
 
-本文件登记 LM 2.3 直接依赖的上游名称、版本和宿主发现方式，不复制或改写其技能、角色或 reference 正文。运行前确认宿主确实安装并启用了相应插件；不可发现时说明缺口，不仿造上游能力。
+本文件登记 Atrium Skill 3.0.0 直接依赖的上游名称、版本和宿主发现方式，不复制或改写其技能、角色或 reference 正文。运行前确认宿主确实安装并启用了相应插件；不可发现时说明缺口，不仿造上游能力。
 
 ## Agent Skills
 
@@ -8,7 +8,7 @@
 - 插件技能按当前宿主目录中的完整名称选择，例如 `agent-skills:interview-me`。用户入口见 [README](README.md)，模型自主选用方式见 [lm-mode](skills/lm-mode/SKILL.md)。
 - 发现入口为 `agent-skills:using-agent-skills`。其发现树包含 25 项专业技能，包括速查表未列出的 `constraint-driven-development`。完整意图索引只维护在 [lm-mode](skills/lm-mode/SKILL.md)，不在此重复列名。
 - Claude `agents/` 角色：`code-reviewer`、`security-auditor`、`test-engineer`、`accessibility-auditor`、`web-performance-auditor`。Codex 插件接入只声明 `skills/`，不声明这些角色。
-- Agent Skills 自有 references 由上游技能在需要时加载；LM 不拷贝其通用验收、测试、安全、性能或协作清单。
+- Agent Skills 自有 references 由上游技能在需要时加载；Atrium Skill 不拷贝其通用验收、测试、安全、性能或协作清单。
 
 ## pstack（显式点名）
 
@@ -18,4 +18,4 @@
 
 ## 更新核查
 
-跟进上游时重新核对来源版本、可调用名称和 Claude/Codex 的实际插件合同。只更新本登记中的名称/版本/宿主事实以及因真实失效而需要的 LM 专属约束；不自动同步、不复制正文、不把版本变化本身当作更新 LM 的理由。
+跟进上游时重新核对来源版本、可调用名称和 Claude/Codex 的实际插件合同。只更新本登记中的名称/版本/宿主事实以及因真实失效而需要的 Atrium Skill 专属约束；不自动同步、不复制正文、不把版本变化本身当作更新 Atrium Skill 的理由。

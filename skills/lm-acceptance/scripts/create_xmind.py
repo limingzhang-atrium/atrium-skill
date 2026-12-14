@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Convert LM Skills business UAT Markdown to an XMind file.
+Convert Atrium Skill business UAT Markdown to an XMind file.
 
 Design goal: preserve testcase points and change only the presentation form.
 The script keeps Markdown as the source of truth. XMind nodes are used for
@@ -253,7 +253,7 @@ def create_xmind(md_path, output_path):
     content = [sheet]
     metadata = {
         "dataStructureVersion": "2",
-        "creator": {"name": "LM Skills UAT converter", "version": "2.2.0"},
+        "creator": {"name": "Atrium Skill UAT converter", "version": "3.0.0"},
         "layoutEngineVersion": "3",
     }
     manifest = {
@@ -319,13 +319,13 @@ def build_theme():
                 "line-class": "org.xmind.branchConnection.roundedElbow",
             },
         },
-        "skeletonThemeId": "lm-skills-uat-balanced-logic",
-        "colorThemeId": "lm-skills-uat-balanced",
+        "skeletonThemeId": "atrium-skill-uat-balanced-logic",
+        "colorThemeId": "atrium-skill-uat-balanced",
     }
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Convert LM Skills business UAT Markdown to XMind.")
+    parser = argparse.ArgumentParser(description="Convert Atrium Skill business UAT Markdown to XMind.")
     parser.add_argument("markdown", help="source testcase markdown")
     parser.add_argument("-o", "--output", help="output .xmind path")
     args = parser.parse_args(argv)

@@ -7,7 +7,7 @@ description: 按用户目标组合专业技能，处理产品需求、实施、�
 
 先明确用户要的结果、授权边界、项目要求和可观察的完成条件。业务问题有明确知识映射时，先按 [lm-knowledge](../lm-knowledge/SKILL.md) 只读核对来源、时效和适用范围。没有映射不猜库。非平凡任务先说明会影响结果的假设，能核实的自行核实。遇到冲突，说明影响和更简单的可行方案，只把无法自行确认的关键决定交给用户。已有确认与授权继续有效。
 
-用户咨询安装时，先引导安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，确认可用后再安装 LM Skills，已启用的插件无需重装。若当前环境缺少 Agent Skills，提示用户先补装，给出[对应平台的安装步骤](../../README.md#安装)，继续处理不依赖它的部分。未获授权不代装。
+用户咨询安装时，先引导安装并启用 [Agent Skills](https://github.com/addyosmani/agent-skills)，确认可用后再安装 Atrium Skill，已启用的插件无需重装。若当前环境缺少 Agent Skills，提示用户先补装，给出[对应平台的安装步骤](../../README.md#安装)，继续处理不依赖它的部分。未获授权不代装。
 
 ## 选择和使用
 

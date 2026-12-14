@@ -3,7 +3,7 @@
 在插件根目录运行：
 
 ```sh
-python3 -B scripts/check.py --expect-version 2.3.2
+python3 -B scripts/check.py --expect-version 3.0.0
 ```
 
 开发检查使用 Python 3.10+ 与本机已有的 PyYAML，插件本身无需它们。缺少 PyYAML 会明确报错。日常可省略版本参数，仍会核对各清单版本一致；校验临时副本可用 `--root <副本根目录>`。失败返回非零并定位到文件、字段或题组。命令只读本地文件。

@@ -1,9 +1,9 @@
 {
-  "name": "lm-skills",
-  "version": "2.3.2",
-  "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。LM Skills 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。",
+  "name": "atrium-skill",
+  "version": "3.0.0",
+  "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。Atrium Skill 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。",
   "author": {
-    "name": "LM Workflow Maintainers"
+    "name": "Atrium Skill Maintainers"
   },
   "skills": "./skills"
 }
