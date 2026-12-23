@@ -1,4 +1,4 @@
-# Atrium Skill 3.0.0
+# Atrium Skill 3.1.0
 
 用中文说明想要的结果，[lm-mode](skills/lm-mode/SKILL.md) 会根据目标和授权范围选择适用的专业技能。Atrium Skill 提供项目资料、知识查用、验收和交接指引，项目规则优先。
 
@@ -99,7 +99,7 @@ python3 skills/lm-acceptance/scripts/create_xmind.py <markdown> [-o <output.xmin
 离线检查：Python 3.10+ 与 PyYAML。
 
 ```sh
-python3 -B scripts/check.py --expect-version 3.0.0
+python3 -B scripts/check.py --expect-version 3.1.0
 ```
 
 该命令检查清单、技能前言、包内相对链接和正反题覆盖；不会执行模型，也不能证明宿主发现或业务结果。

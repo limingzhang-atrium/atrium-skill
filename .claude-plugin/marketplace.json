@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "atrium-skill",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "source": "./",
       "description": "请先安装并启用 Agent Skills（addyosmani/agent-skills）。Atrium Skill 提供意图判断、项目资料、知识、验收和交接指引，另含可选的 Delegate 主理技能。"
     }

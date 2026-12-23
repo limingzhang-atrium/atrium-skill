@@ -1,6 +1,6 @@
-# Atrium Skill 3.0.0 上游能力来源
+# Atrium Skill 3.1.0 上游能力来源
 
-Atrium Skill 3.0.0 直接组合宿主已安装的上游技能与角色，不分发其技能、角色或 reference 正文，也不自动安装或同步上游。能力名称、版本和发现边界见 [UPSTREAMS.md](UPSTREAMS.md)。以下许可文本用于保留上游来源与许可信息；运行 Atrium Skill 本体不会下载上游内容。
+Atrium Skill 3.1.0 直接组合宿主已安装的上游技能与角色，不分发其技能、角色或 reference 正文，也不自动安装或同步上游。能力名称、版本和发现边界见 [UPSTREAMS.md](UPSTREAMS.md)。以下许可文本用于保留上游来源与许可信息；运行 Atrium Skill 本体不会下载上游内容。
 
 - [Agent Skills](https://github.com/addyosmani/agent-skills) 0.6.19，MIT；直接调用名称见 UPSTREAMS.md。
 - pstack 0.15.51（cursor-plugins），MIT；仅在用户点名时使用。
